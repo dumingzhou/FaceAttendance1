@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaceAttendance - 人脸识别考勤打卡系统</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#1a1b26; color:#c0caf5; line-height:1.7; }
+  .hero { padding:90px 20px 70px; text-align:center; background:linear-gradient(160deg,#1a1b26 0%,#24283b 60%,#292e42 100%); }
+  .hero h1 { font-size:2.8em; margin-bottom:18px; background:linear-gradient(135deg,#7aa2f7,#9ece6a); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { font-size:1.15em; color:#a9b1d6; margin-bottom:36px; }
+  .btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:14px 36px; background:#7aa2f7; color:#1a1b26; text-decoration:none; border-radius:8px; font-weight:700; font-size:1.05em; transition:transform .2s,box-shadow .2s; }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(122,162,247,.35); }
+  .btn-ghost { background:transparent; color:#c0caf5; border:1px solid #414868; }
+  .btn-ghost:hover { border-color:#7aa2f7; box-shadow:none; }
+  .section { padding:64px 20px; max-width:1040px; margin:0 auto; }
+  .section h2 { text-align:center; margin-bottom:42px; color:#7aa2f7; font-size:1.7em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:22px; }
+  .card { background:#24283b; padding:28px; border-radius:12px; border:1px solid #343b58; transition:border-color .2s,transform .2s; }
+  .card:hover { border-color:#7aa2f7; transform:translateY(-3px); }
+  .card h3 { color:#9ece6a; margin-bottom:12px; font-size:1.1em; }
+  .card p { color:#a9b1d6; font-size:.95em; }
+  .steps { counter-reset:s; list-style:none; }
+  .steps li { position:relative; padding:0 0 26px 52px; border-left:2px solid #343b58; margin-left:14px; }
+  .steps li:last-child { border-left-color:transparent; padding-bottom:0; }
+  .steps li::before { counter-increment:s; content:counter(s); position:absolute; left:-17px; top:0; width:32px; height:32px; background:#7aa2f7; color:#1a1b26; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .steps b { color:#c0caf5; }
+  .steps span { display:block; color:#a9b1d6; font-size:.93em; margin-top:4px; }
+  code { background:#292e42; padding:2px 8px; border-radius:5px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.88em; color:#e0af68; }
+  .warn { background:#2b2135; border:1px solid #6c5580; border-radius:10px; padding:20px 24px; margin-top:26px; }
+  .warn b { color:#e0af68; }
+  .footer { padding:38px 20px; text-align:center; color:#565f89; border-top:1px solid #24283b; font-size:.9em; }
+  .footer a { color:#7aa2f7; text-decoration:none; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🎯 FaceAttendance</h1>
+  <p>基于人脸识别的本地上下班打卡系统<br>数据不出本机 · 双击安装 · 开源免费</p>
+  <div class="btns">
+    <a class="btn" id="dl" href="#">⬇️ 下载安装包</a>
+    <a class="btn btn-ghost" id="gh" href="#">📖 GitHub 仓库</a>
+  </div>
+</div>
+
+<div class="section">
+  <h2>✨ 功能特性</h2>
+  <div class="grid">
+    <div class="card"><h3>🔐 本地人脸识别</h3><p>调用电脑摄像头完成识别，全程无需联网，人脸特征只存本机，不上传任何服务器。</p></div>
+    <div class="card"><h3>📝 自动上下班判断</h3><p>当天首次识别记为上班，第二次记为下班，同一人短时间内不会重复打卡。</p></div>
+    <div class="card"><h3>⏰ 迟到早退标记</h3><p>上下班时间与容差可自行配置，超时自动标红，一眼看清异常。</p></div>
+    <div class="card"><h3>💾 导出 Excel</h3><p>考勤记录一键导出为带样式的表格，方便月底统计。</p></div>
+    <div class="card"><h3>🚀 开机自启 + 托盘</h3><p>开机后台运行，缩到系统托盘不打扰，适合放在办公电脑上长期挂着。</p></div>
+    <div class="card"><h3>📦 一键安装</h3><p>安装包自动检测 VC++ 运行库，装完即用，目标电脑无需装 Python。</p></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>🚀 三步开始使用</h2>
+  <ol class="steps">
+    <li><b>下载并安装</b><span>点击上方下载按钮，取最新版的 <code>.exe</code> 安装包，双击一路下一步。</span></li>
+    <li><b>注册人脸</b><span>打开软件 →「人脸注册」→ 输入姓名 → 正对摄像头采集多角度样本。</span></li>
+    <li><b>开始打卡</b><span>点「开启摄像头」，识别成功即自动打卡，可在主界面查看今日与历史记录。</span></li>
+  </ol>
+  <div class="warn">
+    <b>关于杀毒软件误报</b><br>
+    程序用 PyInstaller 打包，部分杀软会误判为可疑文件，加白名单即可。正式发布建议做代码签名，可显著减少拦截。
+  </div>
+</div>
+
+<div class="section">
+  <h2>🛠️ 从源码运行</h2>
+  <div class="card">
+<pre style="font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;color:#a9b1d6;white-space:pre-wrap;">git clone https://github.com/dumingzhou/FaceAttendance.git
+cd FaceAttendance
+pip install -r requirements.txt
+python app.py</pre>
+    <p style="margin-top:14px;">Windows 上安装 <code>dlib</code> 容易编译失败，建议改用预编译 wheel：<br>
+    <code>pip install dlib-19.24.0-cp311-cp311-win_amd64.whl</code></p>
+  </div>
+</div>
+
+<div class="footer">
+  <p>MIT License · 用 ❤️ 和 Python 打造<br>
+  <a id="gh2" href="#">GitHub 仓库</a></p>
+</div>
+
+<script>
+  // 把这里换成你的 GitHub 仓库地址，下载按钮和链接会自动生效
+  var REPO = "https://github.com/dumingzhou/FaceAttendance";
+  document.getElementById('gh').href = REPO;
+  document.getElementById('gh2').href = REPO;
+  document.getElementById('dl').href = REPO + "/releases/latest";
+</script>
+</body>
+</html>

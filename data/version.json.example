@@ -1,0 +1,7 @@
+{
+  "version": "1.2.0",
+  "notes": "1. 优化弱光环境识别率\n2. 修复导出 Excel 时中文列名乱码\n3. 托盘菜单新增「立即打卡」",
+  "download_url": "https://github.com/dumingzhou/FaceAttendance/releases/latest/download/FaceAttendance_Setup_1.2.0.exe",
+  "min_supported": "1.0.0",
+  "published_at": "2026-12-01"
+}
